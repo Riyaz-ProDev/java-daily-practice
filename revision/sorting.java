@@ -55,10 +55,39 @@ public class sorting{
       }
   }
 
+  public static void countingSort(int nums[]){
+    //find largest number in array
+    int largest=Integer.MIN_VALUE;
+    for(int i=0;i<nums.length;i++){
+      largest=Math.max(largest, nums[i]);
+    }
+    // create array with size large number+1 incluind 0
+    int count[]=new int[largest+1];
+
+    //find frequency
+    for(int i=0;i<nums.length;i++){
+      count[nums[i]]++;
+    }
+
+    //sorting
+    int index=0;
+    for(int i=0;i<count.length;i++){
+      while(count[i]>0){
+        nums[index]=i;
+        index++;
+        count[i]--;
+      }
+    }
+
+  }
+
   public static void main(String[] args) {
-    int nums[]={5,4,3,2,1};
+    // int nums[]={5,4,3,2,1};
+    int nums[]={5,4,3,2,1,1,2,5,6,5};
     // bubbleSort(nums);
-    selectionSort(nums);
+    // selectionSort(nums);
+    insertionSort(nums);
+    countingSort(nums);
     printArray(nums);
   }
 }
