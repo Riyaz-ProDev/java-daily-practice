@@ -6,7 +6,6 @@ public class supe{
          
      parrot p=new parrot();
      
-
   }
 }
 
