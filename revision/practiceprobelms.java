@@ -208,6 +208,267 @@ public static boolean isStrongNumber(int n){
 }
 
 
+// Spy Number 🕵️
+// A number is a Spy Number when:
+
+// Sum of digits = Product of digits
+
+
+public static boolean isSpyNumber(int n){
+    int sum=0;
+    int product=1;
+    while(n>0){
+      int lastDigit=n%10;
+      sum+=lastDigit;
+      product*=lastDigit;
+      n=n/10;
+    }
+    return sum==product;
+}
+
+// Kaprekar Number
+// A number is called a Kaprekar Number if its square can be split into two parts whose sum equals the original number.
+// 9² = 81 → 8 + 1 = 9 ✅
+
+public static boolean isKaprekarNumber(int n) {
+    if(n < 0) return false;
+
+    int original = n;
+    long square = (long)n * n;
+
+    int count = 0;
+    int temp = n;
+
+    if(temp == 0) count = 1;
+
+    while(temp > 0) {
+        count++;
+        temp = temp / 10;
+    }
+
+    long divisor = 1;
+
+    for(int i = 1; i <= count; i++) {
+        divisor*=10;
+    }
+
+    long right = square % divisor;
+    long left = square / divisor;
+
+    return left + right == original;
+}
+
+
+// Technumber
+// A number is called a Tech Number if:
+// 1. It has an even number of digits.
+// 2. Divide it into two equal parts.
+// 3. Add both parts and square the sum.
+// 4. If the result equals the original number, it is a Tech Number.
+
+public static boolean isTechNumber(int n){
+   int original=n;
+   int count=0;
+   while(n>0){
+      int lastDigit=n%10;
+      count++;
+      n=n/10;
+   }
+
+   if(count%2!=0){
+    return false;
+   }
+
+   int divisor=1;
+   int sum=0;
+   for(int i=1;i<=count/2;i++){
+    divisor=divisor*10;
+   }
+      n=original;
+       int left=n/divisor;
+       int right=n%divisor;
+       sum=left+right;
+    return sum*sum==original;         
+
+}
+
+// Input: 13
+// Reverse: 31
+// 13 is prime ✅
+// 31 is prime ✅
+
+public static boolean isEmirpNumber(int n){
+    int original=n;
+    for(int i=2;i<n;i++){
+      if(n%i==0){
+        return false;
+      }
+    }
+    n=original;
+    int reverse=0;
+    while(n>0){
+      int lastDigit=n%10;
+      reverse=reverse*10+lastDigit;
+      n=n/10;
+    }
+    for(int i=2;i<reverse;i++){
+      if(reverse%i==0){
+        return false;
+      }
+    }
+    return reverse!=original;
+}
+
+
+// GCD (Greatest Common Divisor)
+// Definition: GCD is the largest number that divides two given numbers exactly without leaving a remainder.
+
+// Example:
+
+// Input: 12, 18
+
+// Factors:
+// - 12 → 1, 2, 3, 4, 6, 12
+// - 18 → 1, 2, 3, 6, 9, 18
+// Common factors → 1, 2, 3, 6
+// Output: 6
+
+public static int gcd(int a, int b){
+     int gcd=1;
+    for(int i=1;i<=Math.min(a,b);i++){
+      if(a%i==0 && b%i==0){
+         gcd=i;
+      }
+    }
+    return gcd;
+}
+
+// : LCM (Least Common Multiple)
+// Definition: LCM is the smallest positive number that is divisible by both given numbers.
+
+// Example:
+
+// Input: 12, 18
+// - Multiples of 12: 12, 24, 36, 48...
+// - Multiples of 18: 18, 36, 54...
+
+
+
+// public static int lcm(int a, int b) {
+//     int lcm = Math.max(a, b);
+
+//     while (true) {
+//         if (lcm%a==0&&lcm%b==0) {
+//             return lcm;
+//         }
+//         lcm++;
+//     }
+// }
+
+
+// Fibonacci Series
+// Task: Print the first n terms of the Fibonacci series.
+
+// Input: 7
+
+// Output: 0 1 1 2 3 5 8
+
+public static void FindFibonaci(int n){
+    int first=0;
+    int second=1;
+    for(int i=0;i<n;i++){
+      int next=first+second;
+      System.out.print(first+" ");
+       first=second;
+       second=next; 
+    }
+}
+
+// Power of a Number
+// Task: Calculate the power of a number without using Math.pow().
+
+public static int power(int base, int exponent){
+  int result=1;
+    for(int i=1;i<=exponent;i++){
+      result*=base;
+    }
+    return result;
+}
+
+// Product of Digits
+// Task: Find the product of all digits in a given number.
+
+// Example:
+
+// Input: 2345
+
+// Calculation:
+// \[
+// 2 \times 3 \times 4 \times 5 = 120
+// \]
+
+public static int productOfDigits(int n){
+   int product=1;
+   while(n>0){
+    int lastDigit=n%10;
+    product*=lastDigit;
+    n=n/10;
+   }
+   return product;
+}
+
+// //swapping numbers
+// with third variable
+public static void swap(int a,int b){
+     int temp=a;
+     a=b;
+     b=temp;
+     System.out.println("a:"+a);
+     System.out.println("b:"+b);
+}
+
+// //swapping numbers
+// without third variable
+public static void swapwithoutvariable(int a,int b){
+     a=a+b;
+     b=a-b;
+     a=a-b;
+     System.out.println("a:"+a);
+     System.out.println("b:"+b);
+}
+
+public static void swapBitwise(int a,int b){
+     a=a^b;
+     b=a^b;
+     a=a^b;
+     System.out.println("a:"+a);
+     System.out.println("b:"+b);
+}
+
+//armstrong number
+
+public static boolean isArmstrong(int n){
+     int original=n;
+     int count=0;
+     while(n>0){
+       count++;
+       n=n/10;
+     }
+     n=original;
+     int sum=0;
+     while(n>0){
+      int power=1;
+      int lastDigit=n%10;
+      for(int i=0;i<count;i++){
+       power=power*lastDigit;
+      }
+      sum+=power;
+       n=n/10; 
+     }  
+     return sum==original;
+
+}
+
 
 
   public static void main(String[] args) {
@@ -236,8 +497,37 @@ public static boolean isStrongNumber(int n){
         // int n=12;
         // System.out.println(isAbundantnumber(n));
 
-        int n=5;
-        System.out.println(findFactorial(n));
+        // int n=5;
+        // System.out.println(findFactorial(n));
 
+        //  int n=1124;
+        //  System.out.println(isSpyNumber(n));
+
+        // int n=9;
+        // System.out.println(isKaprekarNumber(n));
+
+        // int n=2025;
+        // System.out.println(isTechNumber(n));
+
+        // int n=13;
+        // System.out.println(isEmirpNumber(n));
+
+        // int a=12;
+        // int b=18;
+        // System.out.println(gcd(a, b));
+
+        // int n=7;
+        // FindFibonaci(n);
+
+        // int base=2;
+        // int exponent=3;
+        // System.out.println(power(base, exponent));
+
+        // int n= 2345;
+        // System.out.println(productOfDigits(n));
+
+        swap(25, 50);
+        swapBitwise(10, 20);
+        swapwithoutvariable(1, 2);
   }
 }
