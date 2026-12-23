@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class stringPractice {
   
 
@@ -97,28 +99,6 @@ public static String removeDuplicates(String str) {
 }
 
 // two strings are called Anagrams if they contain the same characters with the same frequency, but their order can be different.
-public static boolean isAnagram(String s1, String s2){
-      if(s1.length()!=s2.length()){
-        return false;
-      }
-
-      s1=s1.toLowerCase();
-      s2=s2.toLowerCase();
-   
-      for(int i=0;i<s1.length();i++){
-         char ch=s1.charAt(i);
-         int count1=0;
-         int count2=0;
- 
-    for(int j=0;j<s1.length();j++){
-      if(s1.charAt(j)==ch){
-        count1++;
-      }
-
-      if (s2.charAt(j) == ch) {
-                count2++;
-            }
-    }
      public static boolean isAnagram(String s1, String s2) {
 
     if (s1.length() != s2.length()) {
@@ -129,7 +109,6 @@ public static boolean isAnagram(String s1, String s2){
     s2 = s2.toLowerCase();
 
     for (int i = 0; i < s1.length(); i++) {
-
         char ch = s1.charAt(i);
         int count1 = 0;
         int count2 = 0;
@@ -149,8 +128,30 @@ public static boolean isAnagram(String s1, String s2){
         }
     }
     
-return false;
+return true;
 }
+
+// First Non-Repeating Character
+// find the first character that appears only once
+
+public static char firstNonrepeating(String str){
+     
+    for(int i=0;i<str.length();i++){
+       int count=0;
+       for(int j=0;j<str.length();j++){
+         if(str.charAt(i)==str.charAt(j)){
+          count++;
+         }
+       }
+        if(count==1){
+        return str.charAt(i);
+     }      
+    }
+  return '\0';
+}
+
+
+
 
   public static void main(String[] args) {
     // String str="hello";
@@ -160,11 +161,32 @@ return false;
     // // System.out.println(isPalindrome(s));
     // countVowelsConsonants(s);
 
-    String str="java is easy to learn";
+    // String str="java is easy to learn";
     // System.out.println(findCount(str));
-    System.out.println(removeSpaces(str));
+    // System.out.println(removeSpaces(str));
 
+    // String str="swiss";
+    // System.out.println(firstNonrepeating(str));
+    Scanner sc=new Scanner(System.in);
+    int l=sc.nextInt();
+    int arr[]=new int[l];
 
+    for(int i=0;i<arr.length;i++){
+      arr[i]=sc.nextInt();
+    }
+    int largest=Integer.MIN_VALUE;
+    int secondLargest=Integer.MIN_VALUE;
+    for(int i=0;i<arr.length;i++){
+       if(arr[i]>largest){
+         secondLargest=largest;
+          largest=arr[i];     
+       }
+       else if (arr[i]<largest && arr[i]>secondLargest) {
+       secondLargest = arr[i];
+}
+    }
+    System.out.println(secondLargest);
+    System.out.println(largest);
 
   }
 }
