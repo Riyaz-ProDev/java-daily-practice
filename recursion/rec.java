@@ -273,6 +273,20 @@ public static boolean findSorting(int arr[],int idx){
     }
    return findSorting(arr, idx+1);
 }
+// Find the first occurrence of an element in an array
+public static int findFirstoccurance(int arr[],int key,int idx){
+      if(arr.length==idx){
+        return -1;
+      }
+      if(arr[idx]==key){
+        return idx;
+      }
+
+      return findFirstoccurance(arr, key, idx+1);
+
+}
+
+
 
 // Find the last occurrence of an element in an array
 
@@ -293,9 +307,223 @@ public static int findlasto(int arr[],int key,int idx){
    return -1;
 }
 
+// Find all occurrences of a key
+
+public static void findAlloccurance(int arr[],int key,int idx){
+      if(idx==arr.length-1){
+        return;
+      }
+      if(arr[idx]==key){
+        System.out.print(idx+" ");
+      }
+    findAlloccurance(arr,key,idx+1);
+}
+
+//find maximun in array by recurssion
+
+public static int findMaxnumber(int arr[],int idx){
+     if(arr.length-1==idx){
+       return arr[idx];
+     }
+     int max=findMaxnumber(arr, idx+1);
+
+     if(arr[idx]>max){
+        max=arr[idx];
+     }
+     return max;
+}
+
+public static int findOccur(int arr[],int key,int idx){
+      if(arr.length==idx){
+        return 0;
+      }
+      int count = findOccur(arr, key, idx+1);
+      if(arr[idx]==key){
+        count++;
+        
+      }
+      return count;
+}
+//count even numbers 
+public static int findEvenNumbers(int arr[],int idx){
+    if(arr.length==idx){
+      return 0;
+    }
+    int count=findEvenNumbers(arr, idx+1);
+    if(arr[idx]%2==0){
+      count++;
+      
+    }
+    return count;
+}
+
+//count even numbers 
+public static int findOddNumbers(int arr[],int idx){
+    if(arr.length==idx){
+      return 0;
+    }
+    int count=findOddNumbers(arr, idx+1);
+    if(arr[idx]%2!=0){
+      count++;
+      
+    }
+    return count;
+}
+
+//sum of an array elements
+public static int findSumArray(int arr[],int idx){
+    if(arr.length==idx){
+      return 0;
+    }
+    int sum=findSumArray(arr, idx+1);
+       sum+=arr[idx];
+    return sum;
+}
+
+//product of an array elements
+
+public static int findProduct(int arr[],int idx){
+    if(arr.length==idx){
+      return 1;
+    }
+    int product=findProduct(arr, idx+1);
+    product*=arr[idx];
+    return product;
+}
+
+
+//print an elements in reverse order
+
+public static void reverseArray(int arr[],int idx){
+    if(arr.length==idx){
+      return;
+    }
+    reverseArray(arr, idx+1);
+    System.out.print(arr[idx]+" ");
+}
+
+//check palindrome of string by recursion
+
+public static boolean isPalindrome(String str,int start,int end){
+      if(start>=end){
+        return true;
+      }
+      
+     if(str.charAt(start)!=str.charAt(end)){
+      return false;
+     }
+     return isPalindrome(str, start+1, end-1);
+}
+
+//count digits using recurssion
+
+public static int FindCount(int n){
+    if(n==0){
+      return 1;
+    }
+    int count=FindCount(n/10);
+    count++;
+
+  return count;
+}
+
+//count even digits in a number
+
+public static int FindEven(int n){
+     if(n==0){
+      return 0;
+     }
+     int lastDigit=n%10;
+     int count=FindEven(n/10);
+     if(lastDigit%2==0){
+        count++;
+     }
+     return count;
+}
+
+//find sum of even digits
+public static int findSumEven(int n){
+   if(n==0){
+    return 0;
+   }
+   int lastDigit=n%10;
+   int count=findSumEven(n/10);
+   if(lastDigit%2==0){
+    count+=lastDigit;
+   }
+   return count;
+}
+//sum of add digits
+public static int findOddSum(int n){
+   if(n==0){
+    return 0;
+   }
+   int lastDigit=n%10;
+   int count=findOddSum(n/10);
+   if(lastDigit%2!=0){
+     count+=lastDigit;
+   }
+   return count;
+}
+
+//reverse a number using reccursion
+
+public static void findReverse(int n){
+    if(n==0){
+      return;
+    }
+    int lastDigit=n%10;
+    System.out.print(lastDigit);
+    findReverse(n/10);
+}
+
+
+
 
   public static void main(String[] args) {
 
+
+       int n=12345;
+      //  System.out.println(FindCount(n));
+      // System.out.println(FindEven(n));
+      // System.out.println(findSumEven(n));
+      // System.out.println(findOddSum(n));
+      findReverse(n);
+
+      //  String str="madam";
+      //  System.out.println(isPalindrome(str, 0, str.length()-1));
+
+            // int arr[]={1,2,3};
+            // // System.out.println(findProduct(arr, 0));
+            // reverseArray(arr, 0);
+
+        //  int arr[]={1,2,3,4,5,6,7,8,9,10};
+        //  System.out.println(findEvenNumbers(arr, 0));
+    
+
+        //  int arr[]={1,2,3,4,5};
+        //  System.out.println(findSumArray(arr, 0));
+
+
+
+
+      //   int arr[]={2,5,2,7,2};
+      //   int key=2;
+      //  System.out.println( findOccur(arr, key, 0));
+       
+
+      //  int arr[]={9,8,2,8,5,1};
+      //  System.out.println(findMaxnumber(arr, 0));
+      
+      // int arr[]={2,5,2,7,2,9};
+      // int key=2;
+      // findAlloccurance(arr, key,0);
+
+   
+
+    // int arr[]={1,2,3,5,8,3,6};
+    // System.out.println(findFirstoccurance(arr,6, 0));
+   
   //  inc(5);
   //  dec(5);
       // System.out.println(findSum(100));
@@ -310,8 +538,8 @@ public static int findlasto(int arr[],int key,int idx){
     // System.out.println(findPo(5, 2)); //25
 
     // System.out.println(findOpt(5, 2));
-    int arr[]={1,2,3,4,5};
-    System.out.println(findSorting(arr, 0));
+    // int arr[]={1,2,3,4,5};
+    // System.out.println(findSorting(arr, 0));
 
 
 
