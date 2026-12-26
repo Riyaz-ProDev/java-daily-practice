@@ -1,5 +1,7 @@
 package recursion;
 
+import collections.se;
+
 public class rec{
   
   public static void find(int n){
@@ -477,18 +479,106 @@ public static void findReverse(int n){
     findReverse(n/10);
 }
 
+//finding gcd of two numbers
+public static int findGcd(int a,int b){
+    if(b==0){
+      return a;
+    }
+    int gcd=findGcd(b, a%b);
+    
+    return gcd;
+}
 
+//count zeros of an digits
+public static int findCountDigits(int n){
+    if(n==0){
+      return 1;
+    }
+    return findCount(n);
+}
 
+public static int findCount(int n){
+    if(n==0){
+      return 0;
+    }
+
+    int lastDigit=n%10;
+    int count=findCount(n/10);
+
+    if(lastDigit==0){
+      count++;
+    }
+
+    return count;
+}
+
+//find a largest digit in a numer
+public static int findLargest(int n){
+     if(n==0){
+      return 0;
+     }
+     int lastDigit=n%10;
+     int max=findLargest(n/10);
+     if(max<lastDigit){
+       max=lastDigit;
+     }
+     return max;
+}
+
+//find a largest digit in a numer
+public static int findSmallest(int n){
+     if(n==0){
+      return 9;
+     }
+     int lastDigit=n%10;
+     int min=findSmallest(n/10);
+     if(min>lastDigit){
+       min=lastDigit;
+       
+     }
+     return min;
+}
+
+//checking prime or not
+public static boolean isPrime(int n,int i){
+     if(n<=0){
+      return false;
+     }
+     
+     if(i*i>n){
+      return true;
+     }
+
+    if(n%i==0){
+      return false;
+    }
+     return isPrime(n, i+1);
+}
 
   public static void main(String[] args) {
 
 
-       int n=12345;
+       int n=7;
+       System.out.println(isPrime(n, 2));
+      //  int a=24;
+      //  int b=36;
+      //  System.out.println(findGcd(a, b));
+
+      // int n=123456789;
+      // System.out.println(findLargest(n));
+      // System.out.println(findSmallest(n));
+
+      //  int n=120300;
+      //  System.out.println(findCountDigits(n));
+
+
+
+      //  int n=12345;
       //  System.out.println(FindCount(n));
       // System.out.println(FindEven(n));
       // System.out.println(findSumEven(n));
       // System.out.println(findOddSum(n));
-      findReverse(n);
+      // findReverse(n);
 
       //  String str="madam";
       //  System.out.println(isPalindrome(str, 0, str.length()-1));
