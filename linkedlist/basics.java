@@ -15,6 +15,7 @@ public class basics {
   }
      public static Node head;
      public static Node tail;
+     public static int size;
 
 
 //adding an elements in first
@@ -55,6 +56,26 @@ public void addLast(int data){
 
 }
 
+//insertion at middle of a linkedlist
+
+//add(index,data);
+
+public void add(int idx,int data){
+  Node newNode=new Node(data);
+     Node temp=head;
+     int i=0;
+     while(i<idx-1){
+       temp=temp.next;
+       i++;
+     }
+     newNode.next=temp.next;
+     temp.next=newNode;
+}
+
+
+
+
+
 //printing linkedlist using temp
 
 public void  print(){
@@ -71,19 +92,37 @@ public void  print(){
     System.out.println();
 }
 
+
+//delete operations of a linked list
+// 1)remove first ,remove last and remove middle of a ll
+
+
+public int removeFirst(){
+      int val=head.data;
+      head=head.next;
+      return val;
+}
+
+
+
+
+
+
   public static void main(String[] args) {
     basics l1=new basics();
     l1.print();
     l1.addFirst(1);
     l1.addFirst(2);
     l1.addFirst(3);
+    l1.removeFirst();
     l1.print();
-
+    l1.add(2, 100);
     // System.out.println(l1);
+    //  l1.print();
+    // l1.addLast(-1);
+    // l1.addLast(-2);
+    // l1.addLast(-3);
 
-    l1.addLast(-1);
-    l1.addLast(-2);
-    l1.addLast(-3);
 
     // System.out.println(l1);
     
